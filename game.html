@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guess The Number</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+      url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg");
+    background-size:cover;
+    background-position:center;
+    animation:bgMove 30s linear infinite;
+}
+
+@keyframes bgMove{
+    from{background-position:0% center;}
+    to{background-position:100% center;}
+}
+
+/* Glass Card */
+.card{
+    width:360px;
+    padding:30px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+    text-align:center;
+    color:#fff;
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Target Icon */
+.target{
+    width:90px;
+    height:90px;
+    margin:0 auto 10px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at center,
+      #c084fc 0%,
+      #9333ea 35%,
+      #111 36%,
+      #111 60%,
+      #fff 61%,
+      #fff 100%);
+    position:relative;
+    animation:pulse 2s infinite;
+}
+
+.target::after{
+    content:'';
+    position:absolute;
+    width:40px;
+    height:4px;
+    background:#ef4444;
+    top:50%;
+    left:50%;
+    transform:translate(-10%, -50%) rotate(-25deg);
+    border-radius:2px;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+
+h1{
+    margin:10px 0 5px;
+    font-weight:700;
+}
+
+p{
+    font-size:14px;
+    opacity:0.85;
+}
+
+/* Input */
+input{
+    width:100%;
+    padding:14px;
+    margin:15px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:16px;
+    text-align:center;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    gap:12px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.guess{
+    background:linear-gradient(135deg,#6366f1,#9333ea);
+    color:white;
+}
+
+.reset{
+    background:linear-gradient(135deg,#fb7185,#ef4444);
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+/* Messages */
+.message{
+    margin-top:18px;
+    font-size:18px;
+    font-weight:600;
+    min-height:30px;
+}
+
+.attempts{
+    font-size:13px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="target"></div>
+
+    <h1>Guess The Number</h1>
+    <p>Guess a number between <b>1 & 100</b></p>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+
+    <div class="buttons">
+        <button class="guess" onclick="check()">Guess</button>
+        <button class="reset" onclick="resetGame()">Reset</button>
+    </div>
+
+    <div class="message" id="msg"></div>
+    <div class="attempts" id="tries"></div>
+</div>
+
+<script>
+let number = Math.floor(Math.random()*100)+1;
+let attempts = 0;
+
+function check(){
+    let val = Number(document.getElementById("guess").value);
+    let msg = document.getElementById("msg");
+    let tries = document.getElementById("tries");
+
+    if(!val){
+        msg.textContent = "⚠️ Enter a number!";
+        return;
+    }
+
+    attempts++;
+
+    if(val > number){
+        msg.textContent = "📈 Too High!";
+    }
+    else if(val < number){
+        msg.textContent = "📉 Too Low!";
+    }
+    else{
+        msg.textContent = "🎉 Correct! You Win!";
+        msg.style.color="#22c55e";
+    }
+
+    tries.textContent = "Attempts: " + attempts;
+}
+
+function resetGame(){
+    number = Math.floor(Math.random()*100)+1;
+    attempts = 0;
+    document.getElementById("guess").value="";
+    document.getElementById("msg").textContent="";
+    document.getElementById("tries").textContent="";
+}
+</script>
+
+</body>
+</html>

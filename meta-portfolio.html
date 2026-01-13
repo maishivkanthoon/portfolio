@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivkant Verma | UI/UX Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;cursor:none}
+body{background:#0f0f0f;color:#fff;overflow:hidden}
+
+/* LOADER */
+.loader{
+  position:fixed;inset:0;background:#0f0f0f;
+  display:flex;align-items:center;justify-content:center;
+  z-index:99999;
+}
+.loader h1{
+  font-size:3rem;color:#4facfe;
+  animation:pulse 1.2s infinite alternate;
+}
+@keyframes pulse{
+  from{opacity:.3;transform:scale(.9)}
+  to{opacity:1;transform:scale(1.1)}
+}
+
+/* CURSOR */
+.cursor,.cursor-follower{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:9999
+}
+.cursor{width:8px;height:8px;background:#4facfe}
+.cursor-follower{
+  width:35px;height:35px;border:2px solid #4facfe;
+  transition:.15s
+}
+
+.container{max-width:900px;margin:auto;padding:60px 20px}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:60px}
+.header h1{font-size:2.8rem;color:#4facfe}
+.header p{color:#aaa;margin-top:8px}
+.tags{margin-top:15px}
+.tag{
+  display:inline-block;border:1px solid #333;
+  padding:6px 15px;border-radius:20px;margin:5px;color:#ccc
+}
+
+/* SECTIONS */
+section{margin-bottom:60px;opacity:0;transform:translateY(40px)}
+h2{border-left:4px solid #4facfe;padding-left:15px;margin-bottom:15px}
+p{color:#ccc;margin-bottom:15px}
+
+.card{
+  background:#1a1a1a;border:1px solid #222;
+  padding:25px;border-radius:15px
+}
+
+ul{list-style:none}
+ul li{margin-bottom:10px;color:#ddd}
+ul li i{color:#4facfe;margin-right:8px}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:40px;
+  text-decoration:none;font-weight:600;
+  transition:.3s;position:relative
+}
+.btn-view{
+  background:linear-gradient(90deg,#4facfe,#00f2fe);
+  color:#000;margin-top:25px
+}
+.btn-outline{
+  color:#4facfe;border:1px solid #4facfe
+}
+.btn-outline:hover{
+  background:#4facfe;color:#000;
+  box-shadow:0 0 25px rgba(79,172,254,.6)
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader"><h1>Loading</h1></div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+<h1 class="reveal">Shivkant Verma</h1>
+<p class="reveal">UI/UX Designer | B.Sc. & PGDCA Graduate</p>
+
+<div class="tags reveal">
+<span class="tag">UI Design</span>
+<span class="tag">UX Research</span>
+<span class="tag">Figma</span>
+<span class="tag">HTML/CSS</span>
+</div>
+
+<a href="Shivkant_Resume.pdf" target="_blank"
+class="btn btn-view magnetic">
+<i class="fas fa-eye"></i> View Resume
+</a>
+</div>
+
+<!-- SUMMARY -->
+<section class="reveal">
+<h2>Professional Summary</h2>
+<p>
+Creative and detail-oriented UI/UX Designer with a strong foundation
+in computer applications and frontend basics.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section class="reveal">
+<h2>Technical Skills</h2>
+<div class="card">
+<ul>
+<li><i class="fas fa-check-circle"></i> UI/UX Design & Prototyping</li>
+<li><i class="fas fa-check-circle"></i> Figma, Adobe Suite</li>
+<li><i class="fas fa-check-circle"></i> HTML, CSS, JavaScript (Basic)</li>
+<li><i class="fas fa-check-circle"></i> Responsive Design</li>
+</ul>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="reveal">
+<h2>Education</h2>
+<div class="card">
+<p><strong>PGDCA</strong> – Government Polytechnic, Kanpur</p><br>
+<p><strong>ADCA</strong> – MSD Group of Computer Education, New Delhi</p><br>
+<p><strong>B.Sc.</strong> – Gulab Singh Mahavidyalaya, Kanpur</p>
+</div>
+</section>
+
+<!-- CERTIFICATE -->
+<section class="reveal">
+<h2>Certifications</h2>
+<div class="card">
+<p>Advance Diploma in Computer Application (ADCA)</p>
+<a href="adca-certificate.jpg" target="_blank"
+class="btn btn-outline magnetic">
+<i class="fas fa-eye"></i> View Certificate
+</a>
+</div>
+</section>
+
+</div>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{
+  gsap.to('.loader',{y:'-100%',duration:1,ease:'power4.inOut'})
+  document.body.style.overflow='auto'
+})
+
+// CURSOR
+const c=document.querySelector('.cursor')
+const f=document.querySelector('.cursor-follower')
+document.addEventListener('mousemove',e=>{
+  c.style.left=f.style.left=e.clientX+'px'
+  c.style.top=f.style.top=e.clientY+'px'
+})
+
+// MAGNETIC BUTTON
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect()
+    btn.style.transform=
+      `translate(${(e.clientX-r.left-r.width/2)/6}px,
+                 ${(e.clientY-r.top-r.height/2)/6}px)`
+  })
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transform='translate(0,0)'
+  })
+})
+
+// GSAP SCROLL
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{
+    scrollTrigger:{trigger:el,start:'top 85%'},
+    opacity:1,y:0,duration:1
+  })
+})
+</script>
+
+</body>
+</html>

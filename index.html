@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivkant Verma | UI/UX Designer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15,15,15,0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4facfe;
+        }
+
+        .btn-hire {
+            padding: 8px 25px;
+            border-radius: 50px;
+            border: 1px solid #4facfe;
+            color: #4facfe;
+            font-weight: 600;
+        }
+
+        .btn-hire:hover {
+            background: #4facfe;
+            color: #000;
+        }
+
+        /* HERO */
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1a1a1a, #0f0f0f);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            padding: 14px 35px;
+            border-radius: 50px;
+            background: linear-gradient(90deg,#4facfe,#00f2fe);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            padding: 14px 35px;
+            border-radius: 50px;
+            border: 1px solid #444;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* WORK SECTION */
+        #work {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: #181818;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #4facfe;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+        .card-info {
+            padding: 25px;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #4facfe;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .card-info h3 {
+            margin: 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .card-info p {
+            font-size: 0.95rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        .link-btn {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .link-btn:hover {
+            color: #4facfe;
+            gap: 12px;
+        }
+
+        /* ABOUT */
+        #about {
+            padding: 80px 8%;
+            background: #151515;
+            text-align: center;
+        }
+
+        .skills-container {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: #222;
+            border: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        @media(max-width:768px){
+            h1 { font-size: 2.7rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Welcome</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">Skills</a></li>
+        <li><a href="mailto:shivkantv2@gmail.com" class="btn-hire">Hire Me</a></li>
+    </ul>
+</nav>
+
+<header id="home">
+    <div>
+        <p style="color:#4facfe; letter-spacing:2px;">UI/UX DESIGNER & PGDCA GRADUATE</p>
+        <h1>Designing <br><span class="gradient-text">Intuitive Experiences</span></h1>
+        <p style="max-width:600px; margin:20px auto; color:#bbb;">
+            I am Shivkant Verma from Kanpur. I design user-friendly interfaces with modern visuals and clean UX.
+        </p>
+
+        <div class="btn-group">
+            <a href="#work" class="btn-primary">View Projects</a>
+            <a href="#about" class="btn-secondary">About Me</a>
+        </div>
+    </div>
+</header>
+
+<section id="work">
+    <h2 class="section-title"><span>Selected Works</span></h2>
+
+    <div class="grid">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <div class="card-img">
+                <img src="schoolaura.jpg" alt="School Aura ERP">
+            </div>
+            <div class="card-info">
+                <span class="card-category">Live Project • UI/UX</span>
+                <h3>School Aura ERP</h3>
+                <p>Dashboard redesign and improved navigation for a live school management system.</p>
+                <a href="#" class="link-btn">View Case Study <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- CARD 2 : GUESS THE NUMBER (UPDATED IMAGE) -->
+        <div class="card">
+            <div class="card-img">
+                <img src="game image.jpg" alt="Guess The Number Game">
+            </div>
+            <div class="card-info">
+                <span class="card-category">Game • JavaScript</span>
+                <h3>Guess The Number</h3>
+                <p>
+                    Guess a number between 1 and 100. Get instant feedback if your guess is too high or too low.
+                </p>
+                <a href="game.html" class="link-btn">Play Game <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <div class="card-img">
+                <img src="portfolio.jpg" alt="Portfolio Website">
+            </div>
+            <div class="card-info">
+                <span class="card-category">Web Design • HTML/CSS</span>
+                <h3>Personal Portfolio</h3>
+                <p>A modern dark-themed portfolio with glassmorphism and smooth animations.</p>
+                <a href="meta-portfolio.html" class="link-btn">
+    View Project <i class="fas fa-arrow-right"></i>
+</a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title"><span>Skills & Tools</span></h2>
+    <p style="max-width:800px; margin:0 auto; color:#bbb;">
+        Skilled in UI/UX design with hands-on experience in Figma, Adobe XD, and frontend technologies.
+    </p>
+
+    <div class="skills-container">
+    <span class="skill-tag" onclick="openSkill('figma')">Figma</span>
+    <span class="skill-tag" onclick="openSkill('xd')">Adobe XD</span>
+    <span class="skill-tag" onclick="openSkill('html')">HTML / CSS</span>
+    <span class="skill-tag" onclick="openSkill('js')">JavaScript</span>
+    <span class="skill-tag" onclick="openSkill('ux')">UX Research</span>
+</div>
+
+</section>
+
+<footer>
+    <h2>Let’s Build Something Great 🚀</h2>
+    <p style="opacity:0.6; margin-top:20px;">
+        © 2025 Shivkant Verma | Kanpur, UP
+    </p>
+</footer>
+
+<div class="skill-modal" id="skillModal">
+    <div class="skill-modal-content">
+        <span class="close-btn" onclick="closeSkill()">×</span>
+        <h2 id="skillTitle"></h2>
+        <p id="skillDesc"></p>
+    </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
